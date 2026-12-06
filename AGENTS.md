@@ -6,10 +6,14 @@ on the code.
 
 ## Layout
 
-- `index.html` – the whole page; no framework, no bundler.
-- `src/app.js` – state, data refresh, map layers, train placement (lanes, lane rails, crossovers),
-  the side panel, train detail and the station board. One file, split into sections by
-  `// ----` banners.
+- `index.html` + `src/app.js` – the full map: train list, train detail, station board, speed
+  heatmap. No framework, no bundler.
+- `trip.html` + `src/trip.js` – "My trip": find a train (number, route, station, "A to B"), then
+  follow it between your stops.
+- `src/live.js` – the map both pages share: state, data refresh, map layers, train placement
+  (lanes, lane rails, crossovers), trip/location layers and shared helpers. A page calls
+  `start({ render, tick, frame, loaded, trainClick, stationClick, themeChanged, hash })` with its
+  own hooks. Split into sections by `// ----` banners.
 - `src/motion.js` – dead reckoning: `planMotion` snaps a train to its track and
   `positionAt(plan, now, behind)` extrapolates it (a negative `behind` is ahead of the nose).
 - `src/sprites.js` – pixel-art vehicles as character grids plus a palette; `sprites.html` previews them.
@@ -24,7 +28,7 @@ on the code.
 
 - No build step. Serve the repo root (`python3 -m http.server 8780`) and open it. ES modules
   don't load from `file://`.
-- `node --check src/app.js` catches syntax errors; there's no test suite.
+- `node --check src/*.js` catches syntax errors; there's no test suite.
 - To look at the map headless, Chrome needs software WebGL or MapLibre never starts:
   `--headless=new --use-angle=swiftshader --enable-unsafe-swiftshader --virtual-time-budget=20000`.
   A view goes in the hash (`#zoom/lat/lon`) and a train in the query (`?train=99`).

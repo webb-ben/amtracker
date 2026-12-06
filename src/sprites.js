@@ -143,7 +143,6 @@ const ACELA_SIDE = [
 
 // Locomotive designs by sprite prefix: "loco" for most trains, "acela" for Acela's power car.
 const LOCOS = { loco: [LOCO_TOP, LOCO_SIDE], acela: [ACELA_TOP, ACELA_SIDE] };
-export const LOCO_NAMES = Object.keys(LOCOS);
 
 const CAR_SIDE = [
   ".kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.",
@@ -239,11 +238,12 @@ function sideRows(state, beam = true, locoSide = LOCO_SIDE) {
   // side view: cars trail behind (to the left of) the loco
   const loco = applyState(locoSide, f);
   const car = applyState(CAR_SIDE, f);
-  const rail = (n) => "s".repeat(n);
   return loco.map((row, y) => {
-    const isRail = y === loco.length - 1;
-    const before = isRail ? rail(8) : (moving && STREAKS[y]) || "........";
-    const after = isRail ? rail(4) : (moving && beam && BEAM[y]) || "....";
+    // One unbroken rail under the whole train (no gaps at the couplings), running a couple of art
+    // px past each end.
+    if (y === loco.length - 1) return "......" + "s".repeat(2 + CARS * (car[y].length + 1) + row.length + 2) + "..";
+    const before = (moving && STREAKS[y]) || "........";
+    const after = (moving && beam && BEAM[y]) || "....";
     return before + Array(CARS).fill(car[y]).join(".") + "." + row + after;
   });
 }
@@ -319,11 +319,6 @@ export function spriteImageData(canvas) {
 export function buildArrow(color = PALETTE.a, chevrons = 1, { thin = false, scale = SCALE } = {}) {
   const rows = arrowRows(chevrons);
   return rasterize(thin ? narrow(rows) : rows, scale, { ...PALETTE, a: color });
-}
-
-// A moving narrow loco (`name` from LOCOS) painted `color`, the colour of its speed, in place of the livery blue.
-export function buildSpeedLoco(color, name = "loco", scale = SCALE) {
-  return rasterize(narrow(applyState(LOCOS[name][0], STATES.move)), scale, { ...PALETTE, b: color });
 }
 
 // ---- 3D blocks (tilted map) ------------------------------------------------

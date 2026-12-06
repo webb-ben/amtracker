@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Trip · Amtracker</title>
+    <link id="favicon" rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Amtracker" />
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+    <link rel="stylesheet" href="src/app.css" />
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="https://unpkg.com/pmtiles@3.2.1/dist/pmtiles.js"></script>
+  </head>
+  <body class="trip-page">
+    <div id="map"></div>
+
+    <aside id="panel">
+      <header>
+        <div class="brand">
+          <canvas class="logo" width="16" height="16" aria-hidden="true"></canvas>
+          <h1>My trip</h1>
+        </div>
+        <div class="tools">
+          <a class="tool-link" href="./" title="Map of every train">All trains</a>
+          <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+          <button id="panel-toggle" title="Collapse panel" aria-label="Collapse panel">▾</button>
+        </div>
+      </header>
+      <div class="panel-body">
+        <div id="find">
+          <input id="search" type="search" placeholder="Train #, route, or station" autocomplete="off" />
+          <div id="find-results"></div>
+        </div>
+        <div id="trip"></div>
+      </div>
+    </aside>
+
+    <script type="module" src="src/trip.js"></script>
+  </body>
+</html>
